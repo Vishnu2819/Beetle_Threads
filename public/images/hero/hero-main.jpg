@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#0A0A0A"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#grad)" opacity="0.3"/>
+  <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E5FF00" stop-opacity="0.2"/><stop offset="100%" stop-color="#0A0A0A"/></linearGradient></defs>
+  <text x="960" y="500" font-family="sans-serif" font-size="48" fill="#F5F5F5" text-anchor="middle" font-weight="bold">BEETLE THREADS</text>
+  <text x="960" y="560" font-family="sans-serif" font-size="24" fill="#A0A0A0" text-anchor="middle">Hero Image Placeholder</text>
+</svg>
