@@ -7,18 +7,20 @@ import { useCartStore } from "@/store/cart-store";
 interface AddToCartButtonProps {
   product: Product;
   selectedSize: Size | null;
+  variantId?: number;
 }
 
 export default function AddToCartButton({
   product,
   selectedSize,
+  variantId,
 }: AddToCartButtonProps) {
   const addItem = useCartStore((s) => s.addItem);
   const [added, setAdded] = useState(false);
 
   function handleAdd() {
     if (!selectedSize) return;
-    addItem(product, selectedSize);
+    addItem(product, selectedSize, 1, variantId);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }

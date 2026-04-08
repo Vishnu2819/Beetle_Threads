@@ -6,13 +6,22 @@ import { formatPrice } from "@/lib/utils";
 import ImageGallery from "./ImageGallery";
 import SizeSelector from "./SizeSelector";
 import AddToCartButton from "./AddToCartButton";
+import DeliveryEstimate from "./DeliveryEstimate";
 
 interface ProductDetailsProps {
   product: Product;
+  variantMap?: Record<string, number>;
 }
 
-export default function ProductDetails({ product }: ProductDetailsProps) {
+export default function ProductDetails({
+  product,
+  variantMap,
+}: ProductDetailsProps) {
   const [selectedSize, setSelectedSize] = useState<Size | null>(null);
+
+  const variantId = selectedSize && variantMap
+    ? variantMap[selectedSize]
+    : undefined;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
@@ -35,7 +44,13 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           onSelect={setSelectedSize}
         />
 
-        <AddToCartButton product={product} selectedSize={selectedSize} />
+        <AddToCartButton
+          product={product}
+          selectedSize={selectedSize}
+          variantId={variantId}
+        />
+
+        <DeliveryEstimate variantId={variantId} />
 
         <div className="pt-6 border-t border-border">
           <p className="text-text-secondary leading-relaxed">

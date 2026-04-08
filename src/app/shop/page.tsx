@@ -13,10 +13,12 @@ interface ShopPageProps {
   searchParams: { category?: string; tag?: string };
 }
 
-export default function ShopPage({ searchParams }: ShopPageProps) {
-  const allProducts = getAllProducts();
-  const categories = getAllCategories();
-  const tags = getAllTags();
+export default async function ShopPage({ searchParams }: ShopPageProps) {
+  const [allProducts, categories, tags] = await Promise.all([
+    getAllProducts(),
+    getAllCategories(),
+    getAllTags(),
+  ]);
 
   let filtered = allProducts;
 

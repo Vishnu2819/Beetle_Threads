@@ -1,8 +1,8 @@
 import { getFeaturedProducts } from "@/lib/products";
 import ProductCard from "@/components/shop/ProductCard";
 
-export default function FeaturedGrid() {
-  const featured = getFeaturedProducts();
+export default async function FeaturedGrid() {
+  const featured = await getFeaturedProducts();
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">

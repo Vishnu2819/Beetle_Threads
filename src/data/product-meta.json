@@ -1,0 +1,10 @@
+{
+  "_comment": "Maps Printful product IDs to Beetle Threads metadata. Keys are Printful sync_product.id as strings. Add entries as you create products in Printful.",
+  "example-id": {
+    "category": "tees",
+    "tags": ["graphic-tee", "oversized"],
+    "isFeatured": true,
+    "isNew": true,
+    "tagline": "Your product tagline here."
+  }
+}

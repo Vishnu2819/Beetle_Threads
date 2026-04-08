@@ -4,7 +4,7 @@ import { Product, Size, CartItem } from "@/types";
 
 interface CartState {
   items: CartItem[];
-  addItem: (product: Product, size: Size, quantity?: number) => void;
+  addItem: (product: Product, size: Size, quantity?: number, variantId?: number) => void;
   removeItem: (productId: string, size: Size) => void;
   updateQuantity: (productId: string, size: Size, quantity: number) => void;
   clearCart: () => void;
@@ -17,7 +17,7 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
 
-      addItem: (product, size, quantity = 1) => {
+      addItem: (product, size, quantity = 1, variantId) => {
         set((state) => {
           const existing = state.items.find(
             (item) => item.product.id === product.id && item.size === size
@@ -33,7 +33,9 @@ export const useCartStore = create<CartState>()(
             };
           }
 
-          return { items: [...state.items, { product, size, quantity }] };
+          return {
+            items: [...state.items, { product, size, quantity, variantId }],
+          };
         });
       },
 
