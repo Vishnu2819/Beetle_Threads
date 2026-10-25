@@ -4,10 +4,16 @@ import Link from "next/link";
 import { useCartStore } from "@/store/cart-store";
 import CartItemComponent from "@/components/cart/CartItem";
 import CartSummary from "@/components/cart/CartSummary";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export default function CartPage() {
   const items = useCartStore((s) => s.items);
   const clearCart = useCartStore((s) => s.clearCart);
+  const hydrated = useHydrated();
+
+  if (!hydrated) {
+    return <div className="max-w-7xl mx-auto px-4 py-24" />;
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">

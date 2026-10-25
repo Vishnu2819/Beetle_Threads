@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/types";
-import { formatPrice } from "@/lib/utils";
+import { asset, formatPrice } from "@/lib/utils";
 
 interface ProductCardProps {
   product: Product;
@@ -12,7 +12,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     <Link href={`/product/${product.slug}`} className="group block">
       <div className="relative aspect-[3/4] bg-bg-secondary rounded-lg overflow-hidden">
         <Image
-          src={product.images[0]}
+          src={asset(product.images[0])}
           alt={product.name}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"

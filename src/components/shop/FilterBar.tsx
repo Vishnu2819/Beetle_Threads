@@ -20,7 +20,8 @@ export default function FilterBar({ categories, tags }: FilterBarProps) {
     } else {
       params.delete(key);
     }
-    router.push(`/shop?${params.toString()}`);
+    const qs = params.toString();
+    router.push(qs ? `/shop?${qs}` : "/shop", { scroll: false });
   }
 
   return (

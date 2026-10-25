@@ -1,10 +1,15 @@
 import Link from "next/link";
+import { asset } from "@/lib/utils";
 
 export default function HeroBanner() {
   return (
     <section className="relative h-[100vh] flex items-center justify-center overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-bg-primary via-bg-secondary to-bg-primary" />
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-80"
+        style={{ backgroundImage: `url(${asset("/images/hero/hero-main.svg")})` }}
+      />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(229,255,0,0.08),_transparent_60%)]" />
 
       {/* Content */}

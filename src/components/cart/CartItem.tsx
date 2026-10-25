@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { CartItem as CartItemType } from "@/types";
-import { formatPrice } from "@/lib/utils";
+import { asset, formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
 
 interface CartItemProps {
@@ -17,7 +17,7 @@ export default function CartItem({ item }: CartItemProps) {
     <div className="flex gap-4 sm:gap-6 py-6 border-b border-border">
       <div className="relative w-24 h-32 sm:w-32 sm:h-40 flex-shrink-0 bg-bg-secondary rounded-lg overflow-hidden">
         <Image
-          src={item.product.images[0]}
+          src={asset(item.product.images[0])}
           alt={item.product.name}
           fill
           className="object-cover"

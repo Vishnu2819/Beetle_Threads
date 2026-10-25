@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { asset } from "@/lib/utils";
 
 interface ImageGalleryProps {
   images: string[];
@@ -19,7 +20,7 @@ export default function ImageGallery({
       {/* Main image */}
       <div className="relative aspect-[3/4] bg-bg-secondary rounded-lg overflow-hidden">
         <Image
-          src={images[activeIndex]}
+          src={asset(images[activeIndex])}
           alt={`${productName} - Image ${activeIndex + 1}`}
           fill
           className="object-cover"
@@ -42,7 +43,7 @@ export default function ImageGallery({
               }`}
             >
               <Image
-                src={image}
+                src={asset(image)}
                 alt={`${productName} thumbnail ${index + 1}`}
                 fill
                 className="object-cover"

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect } from "react";
 import { useCartStore } from "@/store/cart-store";
-import { formatPrice } from "@/lib/utils";
+import { asset, formatPrice } from "@/lib/utils";
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -15,6 +16,13 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const removeItem = useCartStore((s) => s.removeItem);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const totalPrice = useCartStore((s) => s.totalPrice());
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
 
   return (
     <>
@@ -28,6 +36,9 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
       {/* Drawer */}
       <div
+        role="dialog"
+        aria-label="Shopping cart"
+        aria-hidden={!isOpen}
         className={`fixed top-0 right-0 bottom-0 z-[70] w-full max-w-md bg-bg-secondary border-l border-border transform transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -73,7 +84,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 >
                   <div className="relative w-16 h-20 flex-shrink-0 bg-bg-primary rounded overflow-hidden">
                     <Image
-                      src={item.product.images[0]}
+                      src={asset(item.product.images[0])}
                       alt={item.product.name}
                       fill
                       className="object-cover"
@@ -153,9 +164,16 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 </span>
               </div>
               <Link
-                href="/cart"
+                href="/checkout"
                 onClick={onClose}
                 className="block w-full bg-accent text-bg-primary text-center py-3 rounded font-display uppercase tracking-wider hover:bg-accent/90 transition-colors"
+              >
+                Checkout
+              </Link>
+              <Link
+                href="/cart"
+                onClick={onClose}
+                className="block w-full border border-border text-center py-3 rounded font-display uppercase tracking-wider hover:border-text-secondary transition-colors"
               >
                 View Cart
               </Link>

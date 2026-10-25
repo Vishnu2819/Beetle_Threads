@@ -37,10 +37,14 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
         <AddToCartButton product={product} selectedSize={selectedSize} />
 
-        <div className="pt-6 border-t border-border">
+        <div className="pt-6 border-t border-border space-y-4">
           <p className="text-text-secondary leading-relaxed">
             {product.description}
           </p>
+          <ul className="text-sm text-text-secondary space-y-1">
+            <li>Free standard shipping on orders over $100</li>
+            <li>30-day returns on unworn items</li>
+          </ul>
         </div>
       </div>
     </div>

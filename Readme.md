@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beetle Threads
 
-## Getting Started
+A streetwear storefront built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Zustand.
 
-First, run the development server:
+**Live demo:** https://vishnu2819.github.io/Beetle_Threads/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+> This is a portfolio demo. The checkout validates input and simulates payment, but it doesn't charge anything or ship orders.
+
+## Features
+
+- **Catalog:** home page with featured products, and a shop page with category and tag filters plus sorting, all stored in the URL so filtered views can be shared.
+- **Product pages:** statically generated for every product, with an image gallery, size selection, related products and per-product metadata.
+- **Cart:** a slide-out drawer and a full cart page with quantity controls. The cart is saved to `localStorage`, and the UI waits until the page has hydrated so the server-rendered HTML matches what the client draws.
+- **Checkout:** contact, address, delivery method (free standard shipping over $100, or express) and payment, with field-level validation (Luhn check on the card number, expiry date check), 8% tax, and an order confirmation screen.
+- **Static export:** `output: "export"` with a configurable `basePath`, deployed to GitHub Pages through GitHub Actions.
+- **Accessible:** labelled inputs with `aria-invalid` and linked error messages, the cart drawer closes on Escape, and the layout is responsive from phone to desktop.
+
+## Tech
+
+| Area | Choice |
+|---|---|
+| Framework | Next.js 14 App Router, static export |
+| Language | TypeScript |
+| Styling | Tailwind CSS (custom theme: Oswald + Space Grotesk) |
+| State | Zustand with the `persist` middleware |
+| Product art | Generated SVG illustrations in `public/images` |
+| CI/CD | GitHub Actions → GitHub Pages |
+
+## Project structure
+
+```
+src/
+  app/            routes: home, shop, product/[slug], cart, checkout, about, 404
+  components/     layout, home, shop, product and cart UI
+  data/           products.json (the catalog)
+  lib/            product queries, price/shipping helpers, checkout validation
+  store/          Zustand cart store
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To preview the GitHub Pages build locally, run `NEXT_PUBLIC_BASE_PATH=/Beetle_Threads npm run build`, then serve the folder that contains `out` renamed to `Beetle_Threads`.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Every push to `main` runs `.github/workflows/deploy.yml`, which lints, builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>`, and publishes `out/` to GitHub Pages.

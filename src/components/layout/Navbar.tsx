@@ -5,11 +5,13 @@ import { useState } from "react";
 import MobileMenu from "./MobileMenu";
 import CartDrawer from "../cart/CartDrawer";
 import { useCartStore } from "@/store/cart-store";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const totalItems = useCartStore((s) => s.totalItems());
+  const hydrated = useHydrated();
 
   return (
     <>
@@ -80,7 +82,7 @@ export default function Navbar() {
                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                 />
               </svg>
-              {totalItems > 0 && (
+              {hydrated && totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-accent text-bg-primary text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
